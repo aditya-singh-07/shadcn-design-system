@@ -843,7 +843,7 @@ export default function KanbanBoard4() {
                   key={stage.id}
                   id={stage.id}
                   className={cn(
-                    "bg-muted/50 divide-y-0 rounded-xl border-0 text-sm shadow-none ring-1 [&>[data-slot=scroll-area]]:min-h-0 [&>[data-slot=scroll-area]]:flex-1 [&_[data-slot=scroll-area-viewport]>div]:block!",
+                    "bg-muted/50 divide-y-0 rounded-xl border-0 text-sm shadow-none ring-1 [&>[data-slot=scroll-area]]:min-h-0 [&>[data-slot=scroll-area]]:flex-1",
                     isOverWip
                       ? "ring-amber-500/60"
                       : activeColumn === stage.id

@@ -546,7 +546,7 @@ export default function KanbanBoard3() {
                   key={stage.id}
                   id={stage.id}
                   className={cn(
-                    "bg-muted/50 divide-y-0 rounded-xl border-0 text-sm shadow-none ring-1 [&>[data-slot=scroll-area]]:min-h-0 [&>[data-slot=scroll-area]]:flex-1 [&_[data-slot=scroll-area-viewport]>div]:block!",
+                    "bg-muted/50 divide-y-0 rounded-xl border-0 text-sm shadow-none ring-1 [&>[data-slot=scroll-area]]:min-h-0 [&>[data-slot=scroll-area]]:flex-1",
                     activeColumn === stage.id
                       ? "ring-primary/20"
                       : "ring-transparent"
