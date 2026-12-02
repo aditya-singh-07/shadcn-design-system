@@ -446,6 +446,14 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "kanban",
+    "label": "Kanban",
+    "variants": [
+      "kanban-board3/kanban-board3",
+      "kanban-board4/kanban-board4"
+    ]
+  },
+  {
     "id": "menubar",
     "label": "Menubar",
     "variants": [
