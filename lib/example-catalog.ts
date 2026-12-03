@@ -450,7 +450,8 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     "label": "Kanban",
     "variants": [
       "kanban-board3/kanban-board3",
-      "kanban-board4/kanban-board4"
+      "kanban-board4/kanban-board4",
+      "kanban-board5/kanban-board5"
     ]
   },
   {

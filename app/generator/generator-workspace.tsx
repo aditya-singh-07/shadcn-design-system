@@ -18,7 +18,13 @@ import {
   getThemePreviewRefreshKey,
 } from "@/lib/theme";
 import { cn } from "cn";
-import { SearchIcon } from "lucide-react";
+import {
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
+  PanelRightCloseIcon,
+  PanelRightOpenIcon,
+  SearchIcon,
+} from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 
 export const PREVIEW_ROOT_ID = "theme-preview-root";
@@ -26,6 +32,8 @@ export const PREVIEW_ROOT_ID = "theme-preview-root";
 export function GeneratorWorkspace() {
   const [themeState, setThemeState] = useState(createDefaultThemeState);
   const [query, setQuery] = useState("");
+  const [leftOpen, setLeftOpen] = useState(true);
+  const [rightOpen, setRightOpen] = useState(true);
   const [selection, setSelection] = useState<GeneratorSelection>({
     kind: "ui",
     componentId: uiCatalog[0]?.id ?? "button",
@@ -100,6 +108,17 @@ export function GeneratorWorkspace() {
     <div className="bg-background flex h-full min-h-0 flex-col overflow-hidden">
       <header className="border-border bg-card flex h-14 shrink-0 items-center justify-between gap-4 border-b px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-3">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className="hidden lg:inline-flex"
+            onClick={() => setLeftOpen((v) => !v)}
+            aria-label={leftOpen ? "Close left panel" : "Open left panel"}
+            title={leftOpen ? "Close left panel" : "Open left panel"}
+          >
+            {leftOpen ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
+          </Button>
           <h1 className="truncate text-sm font-semibold md:text-base">
             Theme Generator
           </h1>
@@ -107,10 +126,32 @@ export function GeneratorWorkspace() {
             {uiCatalog.length} ui · {totalExamples} examples
           </Badge>
         </div>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          onClick={() => setRightOpen((v) => !v)}
+          aria-label={rightOpen ? "Close right panel" : "Open right panel"}
+          title={rightOpen ? "Close right panel" : "Open right panel"}
+        >
+          {rightOpen ? <PanelRightCloseIcon /> : <PanelRightOpenIcon />}
+        </Button>
       </header>
 
-      <div className="grid min-h-0 flex-1 overflow-hidden max-lg:grid-rows-[minmax(0,1fr)_minmax(11rem,38vh)] lg:grid-cols-[280px_minmax(0,1fr)_320px] lg:grid-rows-1">
-        <aside className="border-border bg-card hidden min-h-0 flex-col overflow-hidden border-r lg:flex lg:h-full">
+      <div
+        className={cn(
+          "grid min-h-0 flex-1 overflow-hidden lg:grid-rows-1",
+          rightOpen
+            ? "max-lg:grid-rows-[minmax(0,1fr)_minmax(11rem,38vh)]"
+            : "max-lg:grid-rows-[minmax(0,1fr)]",
+          leftOpen && rightOpen && "lg:grid-cols-[280px_minmax(0,1fr)_320px]",
+          leftOpen && !rightOpen && "lg:grid-cols-[280px_minmax(0,1fr)]",
+          !leftOpen && rightOpen && "lg:grid-cols-[minmax(0,1fr)_320px]",
+          !leftOpen && !rightOpen && "lg:grid-cols-[minmax(0,1fr)]",
+        )}
+      >
+        {leftOpen && (
+          <aside className="border-border bg-card hidden min-h-0 flex-col overflow-hidden border-r lg:flex lg:h-full">
           <div className="border-border border-b p-3">
             <div className="relative">
               <SearchIcon className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
@@ -170,6 +211,7 @@ export function GeneratorWorkspace() {
             </div>
           </div>
         </aside>
+        )}
 
         <main className="flex min-h-0 flex-col overflow-hidden">
           <div className="border-border bg-card/50 flex shrink-0 flex-wrap items-center gap-2 border-b px-4 py-2 md:px-6">
@@ -274,12 +316,14 @@ export function GeneratorWorkspace() {
           </div>
         </main>
 
-        <ThemePanel
-          className="min-h-0 max-lg:border-t lg:h-full"
-          state={themeState}
-          onChange={setThemeState}
-          previewRootId={PREVIEW_ROOT_ID}
-        />
+        {rightOpen && (
+          <ThemePanel
+            className="min-h-0 max-lg:border-t lg:h-full"
+            state={themeState}
+            onChange={setThemeState}
+            previewRootId={PREVIEW_ROOT_ID}
+          />
+        )}
       </div>
     </div>
   );
