@@ -1422,7 +1422,7 @@ function FormDemo() {
         </TraceLine>
         <TraceCollapsible>
           <TraceCollapsibleTrigger>
-            <TraceLine status="completed">
+            <TraceLine status="pending">
               <TraceTitle>Rendered response</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
@@ -1432,7 +1432,72 @@ function FormDemo() {
         </TraceCollapsible>
       </Trace>`,
     }),
+
+  "animated-beam": (id, label) => makeExampleDemo(id, label, "@/examples/components/animated-beam/animatedbeam1"),
+  "attachments": (id, label) => makeExampleDemo(id, label, "@/examples/components/prompt-input/prompt-input10"),
+  "autocomplete": (id, label) => makeExampleDemo(id, label, "@/examples/components/autocomplete/autocomplete1"),
+  "banner": (id, label) => makeExampleDemo(id, label, "@/examples/components/banner/banner1"),
+  "clipboard": (id, label) => makeExampleDemo(id, label, "@/examples/components/clipboard/clipboard1"),
+  "color-picker": (id, label) => makeExampleDemo(id, label, "@/examples/components/color-picker/color-picker1"),
+  "comparison": (id, label) => makeExampleDemo(id, label, "@/examples/components/comparison/comparison1"),
+  "confetti-cannon": (id, label) => makeExampleDemo(id, label, "@/examples/components/confetti/confetti1"),
+  "conversation": (id, label) => makeExampleDemo(id, label, "@/examples/components/prompt-input/prompt-input10"),
+  "cookie-consent": (id, label) => makeExampleDemo(id, label, "@/examples/components/cookie-consent/cookie-consent1"),
+  "counter": (id, label) => makeExampleDemo(id, label, "@/examples/components/counter/counter1"),
+  "data-grid": (id, label) => makeExampleDemo(id, label, "@/examples/components/data-grid/data-grid1"),
+  "date-picker": (id, label) => makeExampleDemo(id, label, "@/examples/components/date-picker/date-picker1"),
+  "divider": (id, label) => makeExampleDemo(id, label, "@/examples/components/divider/divider1"),
+  "image-cropper": (id, label) => makeExampleDemo(id, label, "@/examples/components/image-cropper/image-cropper1"),
+  "image-popup": (id, label) => makeExampleDemo(id, label, "@/examples/components/image-popup/image-popup1"),
+  "indicator": (id, label) => makeExampleDemo(id, label, "@/examples/components/indicator/indicator1"),
+  "kanban": (id, label) => makeExampleDemo(id, label, "@/examples/components/kanban/kanban-board3/kanban-board3"),
+  "map": (id, label) => makeExampleDemo(id, label, "@/examples/components/map/map1"),
+  "marquee": (id, label) => makeExampleDemo(id, label, "@/examples/components/marquee/marquee1"),
+  "mask-input": (id, label) => makeExampleDemo(id, label, "@/examples/components/mask-input/mask-input1"),
+  "masonry": (id, label) => makeExampleDemo(id, label, "@/examples/components/masonry/masonry1"),
+  "mention": (id, label) => makeExampleDemo(id, label, "@/examples/components/mention/mention1"),
+  "number-input": (id, label) => makeExampleDemo(id, label, "@/examples/components/number-input/number-input1"),
+  "otp-input": (id, label) => makeExampleDemo(id, label, "@/examples/components/input-otp/input-otp1"),
+  "password-input": (id, label) => makeExampleDemo(id, label, "@/examples/components/password-input/password-input1"),
+  "prompt-input": (id, label) => makeExampleDemo(id, label, "@/examples/components/prompt-input/prompt-input1"),
+  "qr-code": (id, label) => makeExampleDemo(id, label, "@/examples/components/qr-code/qr-code1"),
+  "range-slider": (id, label) => makeExampleDemo(id, label, "@/examples/components/range-slider/range-slider1"),
+  "rating": (id, label) => makeExampleDemo(id, label, "@/examples/components/rating/rating1"),
+  "repeater": (id, label) => makeExampleDemo(id, label, "@/examples/components/repeater/repeater1"),
+  "resizable-panels": (id, label) => makeExampleDemo(id, label, "@/examples/components/resizable/resizable1"),
+  "ripple": (id, label) => makeExampleDemo(id, label, "@/examples/components/ripple/ripple1"),
+  "scroll-shadow": (id, label) => makeExampleDemo(id, label, "@/examples/components/scroll-shadow/scroll-shadow1"),
+  "shimmer": (id, label) => makeExampleDemo(id, label, "@/examples/components/shimmer/shimmer1"),
+  "shine-border": (id, label) => makeExampleDemo(id, label, "@/examples/components/shine-border/shineborder1"),
+  "social-button": (id, label) => makeExampleDemo(id, label, "@/examples/components/social-button/socialbutton1"),
+  "sortable": (id, label) => makeExampleDemo(id, label, "@/examples/components/sortable/sortable1"),
+  "star-rating": (id, label) => makeExampleDemo(id, label, "@/examples/components/card/card13"),
+  "streaming-code": (id, label) => makeExampleDemo(id, label, "@/examples/components/streaming-code/streaming-code1"),
+  "streaming-response": (id, label) => makeExampleDemo(id, label, "@/examples/components/streaming-response/streaming-response1"),
+  "suggestion": (id, label) => makeExampleDemo(id, label, "@/examples/components/prompt-input/prompt-input8"),
+  "tilt": (id, label) => makeExampleDemo(id, label, "@/examples/components/tilt/tilt1"),
+  "time-picker": (id, label) => makeExampleDemo(id, label, "@/examples/components/time-picker/time-picker1"),
+  "timeline": (id, label) => makeExampleDemo(id, label, "@/examples/components/timeline/timeline1"),
+  "tour": (id, label) => makeExampleDemo(id, label, "@/examples/components/tour/tour1"),
+  "tree": (id, label) => makeExampleDemo(id, label, "@/examples/components/tree/tree1"),
+  "video-player": (id, label) => makeExampleDemo(id, label, "@/examples/components/video-player/video-player1"),
 };
+
+function makeExampleDemo(id, label, examplePath) {
+  return `"use client";
+
+import { UiDemoShell } from "@/app/generator/ui-demos/shell";
+import Example from "${examplePath}";
+
+export default function Demo() {
+  return (
+    <UiDemoShell title="${label}" importPath="@/components/ui/${id}">
+      <Example />
+    </UiDemoShell>
+  );
+}
+`;
+}
 
 /**
  * @param {string} id

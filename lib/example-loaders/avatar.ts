@@ -4,6 +4,13 @@ import type { ComponentType } from "react";
 type Loader = () => Promise<{ default: ComponentType }>;
 
 export const loaders: Record<string, Loader> = {
+  "avatar1": () => import("@/examples/components/avatar/avatar1") as Promise<{ default: ComponentType }>,
+  "avatar10": () => import("@/examples/components/avatar/avatar10") as Promise<{ default: ComponentType }>,
+  "avatar11": () => import("@/examples/components/avatar/avatar11") as Promise<{ default: ComponentType }>,
+  "avatar12": () => import("@/examples/components/avatar/avatar12") as Promise<{ default: ComponentType }>,
+  "avatar13": () => import("@/examples/components/avatar/avatar13") as Promise<{ default: ComponentType }>,
+  "avatar14": () => import("@/examples/components/avatar/avatar14") as Promise<{ default: ComponentType }>,
+  "avatar15": () => import("@/examples/components/avatar/avatar15") as Promise<{ default: ComponentType }>,
   "avatar16": () => import("@/examples/components/avatar/avatar16") as Promise<{ default: ComponentType }>,
   "avatar17": () => import("@/examples/components/avatar/avatar17") as Promise<{ default: ComponentType }>,
   "avatar18": () => import("@/examples/components/avatar/avatar18") as Promise<{ default: ComponentType }>,

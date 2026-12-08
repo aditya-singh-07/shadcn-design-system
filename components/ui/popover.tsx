@@ -32,12 +32,17 @@ function PopoverContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
+  onOpenAutoFocus: _onOpenAutoFocus,
+  onCloseAutoFocus: _onCloseAutoFocus,
   ...props
 }: PopoverPrimitive.Popup.Props &
   Pick<
     PopoverPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+  > & {
+    onOpenAutoFocus?: (event: Event) => void
+    onCloseAutoFocus?: (event: Event) => void
+  }) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
@@ -93,8 +98,25 @@ function PopoverDescription({
   )
 }
 
+function PopoverAnchor({
+  className,
+  asChild,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & { asChild?: boolean }) {
+  if (asChild && React.isValidElement(children)) {
+    return children
+  }
+  return (
+    <div data-slot="popover-anchor" className={className} {...props}>
+      {children}
+    </div>
+  )
+}
+
 export {
   Popover,
+  PopoverAnchor,
   PopoverContent,
   PopoverDescription,
   PopoverHeader,

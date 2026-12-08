@@ -5,14 +5,21 @@ import { useRender } from "@base-ui/react/use-render";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { pickRenderFromAsChild } from "@/lib/compose-as-child";
+import { buttonVariants } from "@/components/ui/button";
+import type { VariantProps } from "class-variance-authority";
 
 type StepperOrientation = "horizontal" | "vertical";
 type StepState = "active" | "completed" | "inactive" | "loading";
+type StepperChangeDetails = {
+  cancel: () => void;
+};
 type StepIndicators = {
   active?: React.ReactNode;
   completed?: React.ReactNode;
   inactive?: React.ReactNode;
   loading?: React.ReactNode;
+  invalid?: React.ReactNode;
 };
 
 type StepperContextValue = {
@@ -30,6 +37,7 @@ type StepItemContextValue = {
   state: StepState;
   isDisabled: boolean;
   isLoading: boolean;
+  isInvalid: boolean;
 };
 
 const StepperContext = React.createContext<StepperContextValue | undefined>(
@@ -58,9 +66,10 @@ function useStepItem() {
 interface StepperProps extends React.ComponentProps<"div"> {
   defaultValue?: number;
   value?: number;
-  onValueChange?: (value: number) => void;
+  onValueChange?: (value: number, details: StepperChangeDetails) => void;
   orientation?: StepperOrientation;
   indicators?: StepIndicators;
+  linear?: boolean;
 }
 
 function Stepper({
@@ -69,6 +78,7 @@ function Stepper({
   onValueChange,
   orientation = "horizontal",
   indicators = {},
+  linear: _linear,
   className,
   ...props
 }: StepperProps) {
@@ -95,10 +105,17 @@ function Stepper({
 
   const setActiveStep = React.useCallback(
     (step: number) => {
+      let cancelled = false;
+      const details: StepperChangeDetails = {
+        cancel: () => {
+          cancelled = true;
+        },
+      };
+      onValueChange?.(step, details);
+      if (cancelled) return;
       if (value === undefined) {
         setInternalStep(step);
       }
-      onValueChange?.(step);
     },
     [value, onValueChange],
   );
@@ -144,6 +161,7 @@ interface StepperItemProps extends React.ComponentProps<"div"> {
   completed?: boolean;
   disabled?: boolean;
   loading?: boolean;
+  invalid?: boolean;
 }
 
 function StepperItem({
@@ -151,6 +169,7 @@ function StepperItem({
   completed = false,
   disabled = false,
   loading = false,
+  invalid = false,
   className,
   ...props
 }: StepperItemProps) {
@@ -167,12 +186,13 @@ function StepperItem({
 
   return (
     <StepItemContext.Provider
-      value={{ step, state, isDisabled: disabled, isLoading }}
+      value={{ step, state, isDisabled: disabled, isLoading, isInvalid: invalid }}
     >
       <div
         data-slot="stepper-item"
         data-state={state}
         data-loading={isLoading || undefined}
+        data-invalid={invalid || undefined}
         className={cn(
           "group/step flex items-center justify-center not-last:flex-1 group-data-[orientation=horizontal]/stepper-nav:flex-row group-data-[orientation=vertical]/stepper-nav:flex-col",
           className,
@@ -261,9 +281,10 @@ function StepperIndicator({
   ...props
 }: React.ComponentProps<"div">) {
   const { indicators } = useStepper();
-  const { state, isLoading } = useStepItem();
+  const { state, isLoading, isInvalid } = useStepItem();
 
   const indicator =
+    (isInvalid && indicators.invalid) ||
     (isLoading && indicators.loading) ||
     (state === "completed" && indicators.completed) ||
     (state === "active" && indicators.active) ||
@@ -274,6 +295,7 @@ function StepperIndicator({
     <div
       data-slot="stepper-indicator"
       data-state={state}
+      data-invalid={isInvalid || undefined}
       className={cn(
         "bg-muted text-muted-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=completed]:bg-primary data-[state=completed]:text-primary-foreground relative flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-medium",
         className,
@@ -399,6 +421,77 @@ function StepperContent({
   );
 }
 
+function StepperNext({
+  className,
+  variant = "default",
+  size = "default",
+  render,
+  asChild,
+  children,
+  onClick,
+  ...props
+}: useRender.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+  const { activeStep, setActiveStep, triggerNodes } = useStepper();
+  const maxStep = triggerNodes.length || activeStep + 1;
+  const picked = pickRenderFromAsChild(asChild, children);
+
+  return useRender({
+    defaultTagName: "button",
+    render: render ?? picked.render,
+    props: mergeProps<"button">(
+      {
+        type: "button",
+        disabled: activeStep >= maxStep,
+        onClick: (event) => {
+          onClick?.(event);
+          if (!event.defaultPrevented) {
+            setActiveStep(Math.min(activeStep + 1, maxStep));
+          }
+        },
+        className: asChild || render ? className : cn(buttonVariants({ variant, size, className })),
+        children: picked.child,
+      },
+      props as React.ComponentProps<"button">,
+    ),
+  });
+}
+
+function StepperPrevious({
+  className,
+  variant = "outline",
+  size = "default",
+  render,
+  asChild,
+  children,
+  onClick,
+  ...props
+}: useRender.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+  const { activeStep, setActiveStep } = useStepper();
+  const picked = pickRenderFromAsChild(asChild, children);
+
+  return useRender({
+    defaultTagName: "button",
+    render: render ?? picked.render,
+    props: mergeProps<"button">(
+      {
+        type: "button",
+        disabled: activeStep <= 1,
+        onClick: (event) => {
+          onClick?.(event);
+          if (!event.defaultPrevented) {
+            setActiveStep(Math.max(activeStep - 1, 1));
+          }
+        },
+        className: asChild || render ? className : cn(buttonVariants({ variant, size, className })),
+        children: picked.child,
+      },
+      props as React.ComponentProps<"button">,
+    ),
+  });
+}
+
 export {
   Stepper,
   StepperContent,
@@ -406,7 +499,9 @@ export {
   StepperIndicator,
   StepperItem,
   StepperNav,
+  StepperNext,
   StepperPanel,
+  StepperPrevious,
   StepperSeparator,
   StepperTitle,
   StepperTrigger,

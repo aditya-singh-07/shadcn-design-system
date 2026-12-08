@@ -13,7 +13,7 @@ export default function Demo() {
         </TraceLine>
         <TraceCollapsible>
           <TraceCollapsibleTrigger>
-            <TraceLine status="completed">
+            <TraceLine status="pending">
               <TraceTitle>Rendered response</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>

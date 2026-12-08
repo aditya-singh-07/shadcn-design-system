@@ -21,12 +21,14 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+export type TraceStatus = "running" | "error" | "pending"
+
 function TraceLine({
   className,
   status,
   ...props
 }: React.ComponentProps<"span"> & {
-  status?: "running" | "error" | "pending"
+  status?: TraceStatus
 }) {
   return (
     <span

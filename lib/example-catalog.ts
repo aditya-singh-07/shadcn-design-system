@@ -51,7 +51,40 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     "variants": [
       "alert-dialog1",
       "alert-dialog10",
-      "alert-dialog11"
+      "alert-dialog11",
+      "alert-dialog2",
+      "alert-dialog3",
+      "alert-dialog4",
+      "alert-dialog5",
+      "alert-dialog6",
+      "alert-dialog7",
+      "alert-dialog8"
+    ]
+  },
+  {
+    "id": "animated-beam",
+    "label": "Animated Beam",
+    "variants": [
+      "animatedbeam1",
+      "animatedbeam10",
+      "animatedbeam11",
+      "animatedbeam12",
+      "animatedbeam13",
+      "animatedbeam14",
+      "animatedbeam15",
+      "animatedbeam16",
+      "animatedbeam17",
+      "animatedbeam18",
+      "animatedbeam19",
+      "animatedbeam2",
+      "animatedbeam20",
+      "animatedbeam3",
+      "animatedbeam4",
+      "animatedbeam5",
+      "animatedbeam6",
+      "animatedbeam7",
+      "animatedbeam8",
+      "animatedbeam9"
     ]
   },
   {
@@ -59,13 +92,34 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     "label": "Attachment",
     "variants": [
       "attachment1",
-      "attachment4"
+      "attachment2",
+      "attachment3",
+      "attachment4",
+      "attachment5"
+    ]
+  },
+  {
+    "id": "autocomplete",
+    "label": "Autocomplete",
+    "variants": [
+      "autocomplete1",
+      "autocomplete2",
+      "autocomplete3",
+      "autocomplete4",
+      "autocomplete5"
     ]
   },
   {
     "id": "avatar",
     "label": "Avatar",
     "variants": [
+      "avatar1",
+      "avatar10",
+      "avatar11",
+      "avatar12",
+      "avatar13",
+      "avatar14",
+      "avatar15",
       "avatar16",
       "avatar17",
       "avatar18",
@@ -101,14 +155,48 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "badge5",
       "badge6",
       "badge7",
-      "badge8"
+      "badge8",
+      "badge9"
+    ]
+  },
+  {
+    "id": "banner",
+    "label": "Banner",
+    "variants": [
+      "banner1",
+      "banner2",
+      "banner3",
+      "banner4",
+      "banner5",
+      "banner6",
+      "banner7",
+      "banner8",
+      "banner9"
+    ]
+  },
+  {
+    "id": "breadcrumb",
+    "label": "Breadcrumb",
+    "variants": [
+      "breadcrumb1",
+      "breadcrumb2",
+      "breadcrumb3",
+      "breadcrumb4",
+      "breadcrumb5",
+      "breadcrumb6"
     ]
   },
   {
     "id": "bubble",
     "label": "Bubble",
     "variants": [
-      "bubble1"
+      "bubble1",
+      "bubble2",
+      "bubble3",
+      "bubble4",
+      "bubble5",
+      "bubble6",
+      "bubble7"
     ]
   },
   {
@@ -196,8 +284,31 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     "label": "Card",
     "variants": [
       "card1",
+      "card10",
+      "card11",
+      "card12",
+      "card13",
+      "card14",
+      "card15",
+      "card16",
+      "card17",
+      "card18",
+      "card19",
       "card2",
+      "card20",
+      "card21",
+      "card22",
+      "card23",
+      "card24",
+      "card25",
+      "card26",
+      "card27",
+      "card28",
+      "card29",
       "card3",
+      "card30",
+      "card31",
+      "card32",
       "card4",
       "card5",
       "card6",
@@ -226,6 +337,25 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "chart",
+    "label": "Chart",
+    "variants": [
+      "chart-component1",
+      "chart-component10",
+      "chart-component11",
+      "chart-component12",
+      "chart-component13",
+      "chart-component2",
+      "chart-component3",
+      "chart-component4",
+      "chart-component5",
+      "chart-component6",
+      "chart-component7",
+      "chart-component8",
+      "chart-component9"
+    ]
+  },
+  {
     "id": "checkbox",
     "label": "Checkbox",
     "variants": [
@@ -245,19 +375,72 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "clipboard",
+    "label": "Clipboard",
+    "variants": [
+      "clipboard1",
+      "clipboard10",
+      "clipboard11",
+      "clipboard12",
+      "clipboard13",
+      "clipboard2",
+      "clipboard3",
+      "clipboard4",
+      "clipboard5",
+      "clipboard6",
+      "clipboard7",
+      "clipboard8",
+      "clipboard9"
+    ]
+  },
+  {
     "id": "code-block",
     "label": "Code Block",
     "variants": [
       "code-block1",
-      "code-block18"
+      "code-block10",
+      "code-block11",
+      "code-block12",
+      "code-block13",
+      "code-block14",
+      "code-block15",
+      "code-block16",
+      "code-block17",
+      "code-block18",
+      "code-block2",
+      "code-block3",
+      "code-block4",
+      "code-block5",
+      "code-block6",
+      "code-block7",
+      "code-block8",
+      "code-block9"
     ]
   },
   {
     "id": "collapsible",
     "label": "Collapsible",
     "variants": [
+      "collapsible1",
+      "collapsible2",
+      "collapsible3",
+      "collapsible4",
+      "collapsible5",
+      "collapsible6",
       "collapsible7",
       "collapsible8"
+    ]
+  },
+  {
+    "id": "color-picker",
+    "label": "Color Picker",
+    "variants": [
+      "color-picker1",
+      "color-picker2",
+      "color-picker3",
+      "color-picker4",
+      "color-picker5",
+      "color-picker6"
     ]
   },
   {
@@ -294,10 +477,89 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "comparison",
+    "label": "Comparison",
+    "variants": [
+      "comparison1",
+      "comparison10",
+      "comparison2",
+      "comparison3",
+      "comparison4",
+      "comparison5",
+      "comparison6",
+      "comparison7",
+      "comparison8",
+      "comparison9"
+    ]
+  },
+  {
+    "id": "confetti",
+    "label": "Confetti",
+    "variants": [
+      "confetti1",
+      "confetti10",
+      "confetti2",
+      "confetti3",
+      "confetti4",
+      "confetti5",
+      "confetti6",
+      "confetti7",
+      "confetti8",
+      "confetti9"
+    ]
+  },
+  {
     "id": "context-menu",
     "label": "Context Menu",
     "variants": [
       "context-menu1"
+    ]
+  },
+  {
+    "id": "cookie-consent",
+    "label": "Cookie Consent",
+    "variants": [
+      "cookie-consent1",
+      "cookie-consent2",
+      "cookie-consent3",
+      "cookie-consent4",
+      "cookie-consent5",
+      "cookie-consent6",
+      "cookie-consent7",
+      "cookie-consent8"
+    ]
+  },
+  {
+    "id": "counter",
+    "label": "Counter",
+    "variants": [
+      "counter1",
+      "counter2",
+      "counter3",
+      "counter4",
+      "counter5",
+      "counter6",
+      "counter7",
+      "counter8",
+      "counter9"
+    ]
+  },
+  {
+    "id": "data-grid",
+    "label": "Data Grid",
+    "variants": [
+      "data-grid1",
+      "data-grid10",
+      "data-grid11",
+      "data-grid12",
+      "data-grid2",
+      "data-grid3",
+      "data-grid4",
+      "data-grid5",
+      "data-grid6",
+      "data-grid7",
+      "data-grid8",
+      "data-grid9"
     ]
   },
   {
@@ -310,6 +572,71 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "data-table4",
       "data-table5",
       "data-table6"
+    ]
+  },
+  {
+    "id": "date-picker",
+    "label": "Date Picker",
+    "variants": [
+      "date-picker1",
+      "date-picker10",
+      "date-picker11",
+      "date-picker12",
+      "date-picker13",
+      "date-picker14",
+      "date-picker15",
+      "date-picker2",
+      "date-picker3",
+      "date-picker4",
+      "date-picker5",
+      "date-picker6",
+      "date-picker7",
+      "date-picker8",
+      "date-picker9"
+    ]
+  },
+  {
+    "id": "dialog",
+    "label": "Dialog",
+    "variants": [
+      "dialog1",
+      "dialog10",
+      "dialog11",
+      "dialog12",
+      "dialog13",
+      "dialog2",
+      "dialog3",
+      "dialog4",
+      "dialog5",
+      "dialog6",
+      "dialog7",
+      "dialog8",
+      "dialog9"
+    ]
+  },
+  {
+    "id": "divider",
+    "label": "Divider",
+    "variants": [
+      "divider1",
+      "divider10",
+      "divider11",
+      "divider12",
+      "divider13",
+      "divider14",
+      "divider15",
+      "divider16",
+      "divider17",
+      "divider18",
+      "divider19",
+      "divider2",
+      "divider3",
+      "divider4",
+      "divider5",
+      "divider6",
+      "divider7",
+      "divider8",
+      "divider9"
     ]
   },
   {
@@ -398,6 +725,62 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "image-cropper",
+    "label": "Image Cropper",
+    "variants": [
+      "image-cropper1",
+      "image-cropper10",
+      "image-cropper2",
+      "image-cropper3",
+      "image-cropper4",
+      "image-cropper5",
+      "image-cropper6",
+      "image-cropper7",
+      "image-cropper8",
+      "image-cropper9"
+    ]
+  },
+  {
+    "id": "image-popup",
+    "label": "Image Popup",
+    "variants": [
+      "image-popup1",
+      "image-popup2",
+      "image-popup3",
+      "image-popup4"
+    ]
+  },
+  {
+    "id": "indicator",
+    "label": "Indicator",
+    "variants": [
+      "indicator1",
+      "indicator10",
+      "indicator11",
+      "indicator12",
+      "indicator13",
+      "indicator14",
+      "indicator15",
+      "indicator16",
+      "indicator17",
+      "indicator18",
+      "indicator19",
+      "indicator2",
+      "indicator20",
+      "indicator21",
+      "indicator22",
+      "indicator23",
+      "indicator24",
+      "indicator3",
+      "indicator4",
+      "indicator5",
+      "indicator6",
+      "indicator7",
+      "indicator8",
+      "indicator9"
+    ]
+  },
+  {
     "id": "input",
     "label": "Input",
     "variants": [
@@ -430,6 +813,43 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "input-group",
+    "label": "Input Group",
+    "variants": [
+      "input-group1",
+      "input-group10",
+      "input-group2",
+      "input-group3",
+      "input-group4",
+      "input-group5",
+      "input-group6",
+      "input-group7",
+      "input-group8",
+      "input-group9"
+    ]
+  },
+  {
+    "id": "input-otp",
+    "label": "Input Otp",
+    "variants": [
+      "input-otp1",
+      "input-otp10",
+      "input-otp11",
+      "input-otp12",
+      "input-otp13",
+      "input-otp14",
+      "input-otp15",
+      "input-otp2",
+      "input-otp3",
+      "input-otp4",
+      "input-otp5",
+      "input-otp6",
+      "input-otp7",
+      "input-otp8",
+      "input-otp9"
+    ]
+  },
+  {
     "id": "item",
     "label": "Item",
     "variants": [
@@ -452,6 +872,81 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "kanban-board3/kanban-board3",
       "kanban-board4/kanban-board4",
       "kanban-board5/kanban-board5"
+    ]
+  },
+  {
+    "id": "map",
+    "label": "Map",
+    "variants": [
+      "map1",
+      "map2",
+      "map3",
+      "map4",
+      "map5"
+    ]
+  },
+  {
+    "id": "marquee",
+    "label": "Marquee",
+    "variants": [
+      "marquee1",
+      "marquee10",
+      "marquee11",
+      "marquee2",
+      "marquee3",
+      "marquee4",
+      "marquee5",
+      "marquee6",
+      "marquee7",
+      "marquee8",
+      "marquee9"
+    ]
+  },
+  {
+    "id": "mask-input",
+    "label": "Mask Input",
+    "variants": [
+      "mask-input1",
+      "mask-input2",
+      "mask-input3",
+      "mask-input4",
+      "mask-input5",
+      "mask-input6",
+      "mask-input7",
+      "mask-input8"
+    ]
+  },
+  {
+    "id": "masonry",
+    "label": "Masonry",
+    "variants": [
+      "masonry1",
+      "masonry2",
+      "masonry3",
+      "masonry4",
+      "masonry5",
+      "masonry6",
+      "masonry7",
+      "masonry8",
+      "masonry9"
+    ]
+  },
+  {
+    "id": "mention",
+    "label": "Mention",
+    "variants": [
+      "mention1",
+      "mention10",
+      "mention11",
+      "mention12",
+      "mention2",
+      "mention3",
+      "mention4",
+      "mention5",
+      "mention6",
+      "mention7",
+      "mention8",
+      "mention9"
     ]
   },
   {
@@ -487,6 +982,27 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "number-input",
+    "label": "Number Input",
+    "variants": [
+      "number-input1",
+      "number-input10",
+      "number-input11",
+      "number-input12",
+      "number-input13",
+      "number-input14",
+      "number-input15",
+      "number-input2",
+      "number-input3",
+      "number-input4",
+      "number-input5",
+      "number-input6",
+      "number-input7",
+      "number-input8",
+      "number-input9"
+    ]
+  },
+  {
     "id": "pagination",
     "label": "Pagination",
     "variants": [
@@ -502,6 +1018,25 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "pagination7",
       "pagination8",
       "pagination9"
+    ]
+  },
+  {
+    "id": "password-input",
+    "label": "Password Input",
+    "variants": [
+      "password-input1",
+      "password-input10",
+      "password-input11",
+      "password-input12",
+      "password-input13",
+      "password-input2",
+      "password-input3",
+      "password-input4",
+      "password-input5",
+      "password-input6",
+      "password-input7",
+      "password-input8",
+      "password-input9"
     ]
   },
   {
@@ -533,6 +1068,39 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "prompt-input",
+    "label": "Prompt Input",
+    "variants": [
+      "prompt-input1",
+      "prompt-input10",
+      "prompt-input2",
+      "prompt-input3",
+      "prompt-input4",
+      "prompt-input5",
+      "prompt-input6",
+      "prompt-input7",
+      "prompt-input8",
+      "prompt-input9"
+    ]
+  },
+  {
+    "id": "qr-code",
+    "label": "Qr Code",
+    "variants": [
+      "qr-code1",
+      "qr-code10",
+      "qr-code11",
+      "qr-code2",
+      "qr-code3",
+      "qr-code4",
+      "qr-code5",
+      "qr-code6",
+      "qr-code7",
+      "qr-code8",
+      "qr-code9"
+    ]
+  },
+  {
     "id": "radio-group",
     "label": "Radio Group",
     "variants": [
@@ -554,10 +1122,123 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "range-slider",
+    "label": "Range Slider",
+    "variants": [
+      "range-slider1",
+      "range-slider10",
+      "range-slider11",
+      "range-slider12",
+      "range-slider13",
+      "range-slider14",
+      "range-slider15",
+      "range-slider2",
+      "range-slider3",
+      "range-slider4",
+      "range-slider5",
+      "range-slider6",
+      "range-slider7",
+      "range-slider8",
+      "range-slider9"
+    ]
+  },
+  {
+    "id": "rating",
+    "label": "Rating",
+    "variants": [
+      "rating1",
+      "rating10",
+      "rating11",
+      "rating12",
+      "rating13",
+      "rating14",
+      "rating15",
+      "rating16",
+      "rating17",
+      "rating18",
+      "rating2",
+      "rating3",
+      "rating4",
+      "rating5",
+      "rating6",
+      "rating7",
+      "rating8",
+      "rating9"
+    ]
+  },
+  {
+    "id": "repeater",
+    "label": "Repeater",
+    "variants": [
+      "repeater1",
+      "repeater2",
+      "repeater3",
+      "repeater4",
+      "repeater5",
+      "repeater6"
+    ]
+  },
+  {
+    "id": "resizable",
+    "label": "Resizable",
+    "variants": [
+      "resizable1",
+      "resizable10",
+      "resizable11",
+      "resizable12",
+      "resizable13",
+      "resizable14",
+      "resizable15",
+      "resizable2",
+      "resizable3",
+      "resizable4",
+      "resizable5",
+      "resizable6",
+      "resizable7",
+      "resizable8",
+      "resizable9"
+    ]
+  },
+  {
+    "id": "rich-text-editor",
+    "label": "Rich Text Editor",
+    "variants": [
+      "rich-text-editor1",
+      "rich-text-editor10",
+      "rich-text-editor11",
+      "rich-text-editor12",
+      "rich-text-editor2",
+      "rich-text-editor3",
+      "rich-text-editor4",
+      "rich-text-editor5",
+      "rich-text-editor6",
+      "rich-text-editor7",
+      "rich-text-editor8",
+      "rich-text-editor9"
+    ]
+  },
+  {
+    "id": "ripple",
+    "label": "Ripple",
+    "variants": [
+      "ripple1",
+      "ripple10",
+      "ripple2",
+      "ripple3",
+      "ripple4",
+      "ripple5",
+      "ripple6",
+      "ripple7",
+      "ripple8",
+      "ripple9"
+    ]
+  },
+  {
     "id": "scroll-area",
     "label": "Scroll Area",
     "variants": [
       "scroll-area1",
+      "scroll-area2",
       "scroll-area3",
       "scroll-area4",
       "scroll-area5",
@@ -565,9 +1246,33 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "scroll-shadow",
+    "label": "Scroll Shadow",
+    "variants": [
+      "scroll-shadow1",
+      "scroll-shadow10",
+      "scroll-shadow11",
+      "scroll-shadow12",
+      "scroll-shadow13",
+      "scroll-shadow14",
+      "scroll-shadow15",
+      "scroll-shadow16",
+      "scroll-shadow2",
+      "scroll-shadow3",
+      "scroll-shadow4",
+      "scroll-shadow5",
+      "scroll-shadow6",
+      "scroll-shadow7",
+      "scroll-shadow8",
+      "scroll-shadow9"
+    ]
+  },
+  {
     "id": "select",
     "label": "Select",
     "variants": [
+      "select1",
+      "select10",
       "select11",
       "select12",
       "select13",
@@ -620,16 +1325,71 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "shimmer",
+    "label": "Shimmer",
+    "variants": [
+      "shimmer1",
+      "shimmer10",
+      "shimmer11",
+      "shimmer12",
+      "shimmer13",
+      "shimmer14",
+      "shimmer15",
+      "shimmer16",
+      "shimmer17",
+      "shimmer18",
+      "shimmer19",
+      "shimmer2",
+      "shimmer20",
+      "shimmer3",
+      "shimmer4",
+      "shimmer5",
+      "shimmer6",
+      "shimmer7",
+      "shimmer8",
+      "shimmer9"
+    ]
+  },
+  {
+    "id": "shine-border",
+    "label": "Shine Border",
+    "variants": [
+      "shineborder1",
+      "shineborder10",
+      "shineborder11",
+      "shineborder12",
+      "shineborder13",
+      "shineborder14",
+      "shineborder15",
+      "shineborder16",
+      "shineborder2",
+      "shineborder3",
+      "shineborder4",
+      "shineborder5",
+      "shineborder6",
+      "shineborder7",
+      "shineborder8",
+      "shineborder9"
+    ]
+  },
+  {
     "id": "skeleton",
     "label": "Skeleton",
     "variants": [
       "skeleton1",
+      "skeleton10",
+      "skeleton11",
+      "skeleton12",
+      "skeleton13",
+      "skeleton14",
       "skeleton2",
       "skeleton3",
       "skeleton4",
       "skeleton5",
       "skeleton6",
-      "skeleton7"
+      "skeleton7",
+      "skeleton8",
+      "skeleton9"
     ]
   },
   {
@@ -649,6 +1409,44 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "slider7",
       "slider8",
       "slider9"
+    ]
+  },
+  {
+    "id": "social-button",
+    "label": "Social Button",
+    "variants": [
+      "socialbutton1",
+      "socialbutton10",
+      "socialbutton11",
+      "socialbutton12",
+      "socialbutton2",
+      "socialbutton3",
+      "socialbutton4",
+      "socialbutton5",
+      "socialbutton6",
+      "socialbutton7",
+      "socialbutton8",
+      "socialbutton9"
+    ]
+  },
+  {
+    "id": "sortable",
+    "label": "Sortable",
+    "variants": [
+      "sortable1",
+      "sortable10",
+      "sortable11",
+      "sortable12",
+      "sortable13",
+      "sortable14",
+      "sortable2",
+      "sortable3",
+      "sortable4",
+      "sortable5",
+      "sortable6",
+      "sortable7",
+      "sortable8",
+      "sortable9"
     ]
   },
   {
@@ -681,7 +1479,16 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "stepper12",
       "stepper13",
       "stepper14",
+      "stepper15",
+      "stepper16",
+      "stepper17",
+      "stepper18",
+      "stepper19",
       "stepper2",
+      "stepper20",
+      "stepper21",
+      "stepper22",
+      "stepper23",
       "stepper3",
       "stepper4",
       "stepper5",
@@ -689,6 +1496,34 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "stepper7",
       "stepper8",
       "stepper9"
+    ]
+  },
+  {
+    "id": "streaming-code",
+    "label": "Streaming Code",
+    "variants": [
+      "streaming-code1",
+      "streaming-code2",
+      "streaming-code3",
+      "streaming-code4",
+      "streaming-code5",
+      "streaming-code6",
+      "streaming-code7",
+      "streaming-code8"
+    ]
+  },
+  {
+    "id": "streaming-response",
+    "label": "Streaming Response",
+    "variants": [
+      "streaming-response1",
+      "streaming-response2",
+      "streaming-response3",
+      "streaming-response4",
+      "streaming-response5",
+      "streaming-response6",
+      "streaming-response7",
+      "streaming-response8"
     ]
   },
   {
@@ -747,6 +1582,20 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
     ]
   },
   {
+    "id": "task",
+    "label": "Task",
+    "variants": [
+      "task1",
+      "task2",
+      "task3",
+      "task4",
+      "task5",
+      "task6",
+      "task7",
+      "task8"
+    ]
+  },
+  {
     "id": "textarea",
     "label": "Textarea",
     "variants": [
@@ -761,6 +1610,48 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "textarea7",
       "textarea8",
       "textarea9"
+    ]
+  },
+  {
+    "id": "tilt",
+    "label": "Tilt",
+    "variants": [
+      "tilt1",
+      "tilt2",
+      "tilt3",
+      "tilt4",
+      "tilt5",
+      "tilt6",
+      "tilt7",
+      "tilt8"
+    ]
+  },
+  {
+    "id": "time-picker",
+    "label": "Time Picker",
+    "variants": [
+      "time-picker1",
+      "time-picker10",
+      "time-picker2",
+      "time-picker3",
+      "time-picker4",
+      "time-picker5",
+      "time-picker6",
+      "time-picker7",
+      "time-picker8",
+      "time-picker9"
+    ]
+  },
+  {
+    "id": "timeline",
+    "label": "Timeline",
+    "variants": [
+      "timeline1",
+      "timeline2",
+      "timeline3",
+      "timeline4",
+      "timeline5",
+      "timeline6"
     ]
   },
   {
@@ -808,6 +1699,78 @@ export const exampleCatalog: ExampleCatalogEntry[] = [
       "tooltip6",
       "tooltip7",
       "tooltip8"
+    ]
+  },
+  {
+    "id": "tour",
+    "label": "Tour",
+    "variants": [
+      "tour1",
+      "tour10",
+      "tour2",
+      "tour3",
+      "tour4",
+      "tour5",
+      "tour6",
+      "tour7",
+      "tour8",
+      "tour9"
+    ]
+  },
+  {
+    "id": "trace",
+    "label": "Trace",
+    "variants": [
+      "trace1",
+      "trace10",
+      "trace11",
+      "trace12",
+      "trace13",
+      "trace14",
+      "trace15",
+      "trace16",
+      "trace17",
+      "trace2",
+      "trace3",
+      "trace4",
+      "trace5",
+      "trace6",
+      "trace7",
+      "trace8",
+      "trace9"
+    ]
+  },
+  {
+    "id": "tree",
+    "label": "Tree",
+    "variants": [
+      "tree1",
+      "tree10",
+      "tree2",
+      "tree3",
+      "tree4",
+      "tree5",
+      "tree6",
+      "tree7",
+      "tree8",
+      "tree9"
+    ]
+  },
+  {
+    "id": "video-player",
+    "label": "Video Player",
+    "variants": [
+      "video-player1",
+      "video-player10",
+      "video-player11",
+      "video-player2",
+      "video-player3",
+      "video-player4",
+      "video-player5",
+      "video-player6",
+      "video-player7",
+      "video-player8",
+      "video-player9"
     ]
   }
 ];

@@ -4,6 +4,8 @@ import type { ComponentType } from "react";
 type Loader = () => Promise<{ default: ComponentType }>;
 
 export const loaders: Record<string, Loader> = {
+  "select1": () => import("@/examples/components/select/select1") as Promise<{ default: ComponentType }>,
+  "select10": () => import("@/examples/components/select/select10") as Promise<{ default: ComponentType }>,
   "select11": () => import("@/examples/components/select/select11") as Promise<{ default: ComponentType }>,
   "select12": () => import("@/examples/components/select/select12") as Promise<{ default: ComponentType }>,
   "select13": () => import("@/examples/components/select/select13") as Promise<{ default: ComponentType }>,

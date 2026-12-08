@@ -20,4 +20,5 @@ export const loaders: Record<string, Loader> = {
   "badge6": () => import("@/examples/components/badge/badge6") as Promise<{ default: ComponentType }>,
   "badge7": () => import("@/examples/components/badge/badge7") as Promise<{ default: ComponentType }>,
   "badge8": () => import("@/examples/components/badge/badge8") as Promise<{ default: ComponentType }>,
+  "badge9": () => import("@/examples/components/badge/badge9") as Promise<{ default: ComponentType }>,
 };

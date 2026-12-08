@@ -37,12 +37,15 @@ function DropdownMenuContent({
   side = "bottom",
   sideOffset = 4,
   className,
+  onCloseAutoFocus: _onCloseAutoFocus,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+  > & {
+    onCloseAutoFocus?: (event: Event) => void
+  }) {
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner

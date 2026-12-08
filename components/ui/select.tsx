@@ -5,20 +5,29 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
+type SelectProps = Omit<SelectPrimitive.Root.Props<string>, "onValueChange"> & {
+  onValueChange?: (
+    value: string,
+    eventDetails: Parameters<
+      NonNullable<SelectPrimitive.Root.Props<string>["onValueChange"]>
+    >[1],
+  ) => void
+}
+
 function Select({
   onValueChange,
   ...props
-}: SelectPrimitive.Root.Props) {
+}: SelectProps) {
   const handleValueChange = React.useCallback(
     (
       value: string | null,
       eventDetails: Parameters<
-        NonNullable<SelectPrimitive.Root.Props["onValueChange"]>
+        NonNullable<SelectPrimitive.Root.Props<string>["onValueChange"]>
       >[1],
     ) => {
       if (!onValueChange) return
       if (onValueChange.length >= 2) {
-        onValueChange(value, eventDetails)
+        ;(onValueChange as NonNullable<SelectPrimitive.Root.Props<string>["onValueChange"]>)(value, eventDetails)
         return
       }
       ;(onValueChange as (value: string | null) => void)(value)
@@ -88,6 +97,7 @@ function SelectContent({
   alignOffset = 0,
   alignItemWithTrigger = true,
   position: _position,
+  onCloseAutoFocus: _onCloseAutoFocus,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
@@ -95,6 +105,7 @@ function SelectContent({
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
   > & {
     position?: string
+    onCloseAutoFocus?: (event: Event) => void
   }) {
   return (
     <SelectPrimitive.Portal>

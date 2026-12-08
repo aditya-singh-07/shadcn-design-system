@@ -27,7 +27,7 @@ function toToggleGroupValue(value: ToggleGroupValue) {
   return Array.isArray(value) ? [...value] : [value]
 }
 
-function ToggleGroup({
+function ToggleGroup<T extends "single" | "multiple" = "single">({
   className,
   variant,
   size,
@@ -47,11 +47,11 @@ function ToggleGroup({
   VariantProps<typeof toggleVariants> & {
     spacing?: number
     orientation?: "horizontal" | "vertical"
-    type?: "single" | "multiple"
+    type?: T
     multiple?: boolean
     value?: ToggleGroupValue
     defaultValue?: ToggleGroupValue
-    onValueChange?: (value: string | string[]) => void
+    onValueChange?: (value: T extends "multiple" ? string[] : string) => void
   }) {
   const isMultiple = multiple ?? type === "multiple"
 
@@ -63,7 +63,9 @@ function ToggleGroup({
       >[1],
     ) => {
       if (!onValueChange) return
-      onValueChange(isMultiple ? next : (next[0] ?? ""))
+      ;(onValueChange as (v: string | string[]) => void)(
+        isMultiple ? next : (next[0] ?? ""),
+      )
     },
     [isMultiple, onValueChange],
   )

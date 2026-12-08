@@ -1,12 +1,7 @@
 "use client";
 
 import { UiDemoShell } from "@/app/generator/ui-demos/shell";
-import {
-  CodeBlock,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from "@/components/ui/code-block";
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockCopyButton } from "@/components/ui/code-block";
 
 const code = `export function greet(name: string) {
   return "Hello, " + name;

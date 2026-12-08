@@ -3,10 +3,12 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
 type SliderProps = Omit<SliderPrimitive.Root.Props, "onValueChange"> & {
-  onValueChange?:
-    | SliderPrimitive.Root.Props["onValueChange"]
-    | React.Dispatch<React.SetStateAction<number[]>>
-    | ((value: number[]) => void)
+  onValueChange?: (
+    value: number[],
+    eventDetails: Parameters<
+      NonNullable<SliderPrimitive.Root.Props["onValueChange"]>
+    >[1],
+  ) => void
 }
 
 function Slider({
