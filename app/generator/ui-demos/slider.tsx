@@ -4,9 +4,9 @@ import { UiDemoShell } from "@/app/generator/ui-demos/shell";
 import * as React from "react";
 import { Slider } from "@/components/ui/slider";
 
-const [value, setValue] = React.useState([42]);
-
 export default function Demo() {
+  const [value, setValue] = React.useState([42]);
+
   return (
     <UiDemoShell title="Slider" importPath="@/components/ui/slider">
       <Slider

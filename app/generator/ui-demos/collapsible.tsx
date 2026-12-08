@@ -4,9 +4,9 @@ import { UiDemoShell } from "@/app/generator/ui-demos/shell";
 import * as React from "react";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 
-const [open, setOpen] = React.useState(false);
-
 export default function Demo() {
+  const [open, setOpen] = React.useState(false);
+
   return (
     <UiDemoShell title="Collapsible" importPath="@/components/ui/collapsible">
       <Collapsible open={open} onOpenChange={setOpen} className="w-full space-y-2">

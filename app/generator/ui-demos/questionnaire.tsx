@@ -7,10 +7,10 @@ export default function Demo() {
   return (
     <UiDemoShell title="Questionnaire" importPath="@/components/ui/questionnaire">
       <Questionnaire className="max-w-md">
-        <QuestionnaireItem value="favorite">
+        <QuestionnaireItem name="favorite">
           <QuestionnaireTitle>Pick your favorite</QuestionnaireTitle>
-          <QuestionnaireChoices type="radio" defaultValue="design">
-            <QuestionnaireChoice value="design">Design</QuestionnaireChoice>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="design" defaultChecked>Design</QuestionnaireChoice>
             <QuestionnaireChoice value="engineering">Engineering</QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireActions>

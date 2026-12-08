@@ -77,9 +77,18 @@ const UI_COMPONENT_IDS = [
  * @param {string} opts.imports
  * @param {string} opts.body
  * @param {string} [opts.preamble]
+ * @param {string} [opts.setup]
  * @param {string} [opts.extraImports]
  */
-function makeDemo({ id, label, imports, body, preamble = "", extraImports = "" }) {
+function makeDemo({
+  id,
+  label,
+  imports,
+  body,
+  preamble = "",
+  setup = "",
+  extraImports = "",
+}) {
   const safeLabel = label.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
   return `"use client";
 
@@ -87,7 +96,7 @@ import { UiDemoShell } from "@/app/generator/ui-demos/shell";
 ${extraImports}import { ${imports} } from "@/components/ui/${id}";
 
 ${preamble}export default function Demo() {
-  return (
+${setup}  return (
     <UiDemoShell title="${safeLabel}" importPath="@/components/ui/${id}">
 ${body}
     </UiDemoShell>
@@ -329,9 +338,7 @@ const DEMOS = {
       label,
       imports: "Calendar",
       extraImports: 'import * as React from "react";\n',
-      preamble: `const [date, setDate] = React.useState<Date | undefined>(new Date());
-
-`,
+      setup: `  const [date, setDate] = React.useState<Date | undefined>(new Date());\n\n`,
       body: `      <Calendar
         mode="single"
         selected={date}
@@ -460,9 +467,7 @@ const chartConfig = {
       label,
       imports: "Collapsible, CollapsibleTrigger, CollapsibleContent",
       extraImports: 'import * as React from "react";\n',
-      preamble: `const [open, setOpen] = React.useState(false);
-
-`,
+      setup: `  const [open, setOpen] = React.useState(false);\n\n`,
       body: `      <Collapsible open={open} onOpenChange={setOpen} className="w-full space-y-2">
         <CollapsibleTrigger
           type="button"
@@ -1030,10 +1035,10 @@ function FormDemo() {
       imports:
         "Questionnaire, QuestionnaireItem, QuestionnaireTitle, QuestionnaireChoices, QuestionnaireChoice, QuestionnaireActions, QuestionnaireNext",
       body: `      <Questionnaire className="max-w-md">
-        <QuestionnaireItem value="favorite">
+        <QuestionnaireItem name="favorite">
           <QuestionnaireTitle>Pick your favorite</QuestionnaireTitle>
-          <QuestionnaireChoices type="radio" defaultValue="design">
-            <QuestionnaireChoice value="design">Design</QuestionnaireChoice>
+          <QuestionnaireChoices>
+            <QuestionnaireChoice value="design" defaultChecked>Design</QuestionnaireChoice>
             <QuestionnaireChoice value="engineering">Engineering</QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireActions>
@@ -1204,9 +1209,7 @@ function FormDemo() {
       label,
       imports: "Slider",
       extraImports: 'import * as React from "react";\n',
-      preamble: `const [value, setValue] = React.useState([42]);
-
-`,
+      setup: `  const [value, setValue] = React.useState([42]);\n\n`,
       body: `      <Slider
         value={value}
         onValueChange={setValue}
