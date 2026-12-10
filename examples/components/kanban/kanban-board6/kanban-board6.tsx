@@ -41,7 +41,12 @@ import {
   KanbanCards,
   KanbanProvider,
 } from "@/components/ui/kanban";
-import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+} from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -131,27 +136,6 @@ function getTagIcon(icon?: CardTag["icon"]) {
   }
 }
 
-function TaskProgressPill({ done, total }: { done: number; total: number }) {
-  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-  return (
-    <div className="flex items-center gap-2 rounded-[6px] bg-[#f1f3f6] px-2 py-1 dark:bg-muted/50">
-      <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#e4e7ec] dark:bg-muted">
-        <div
-          className={cn(
-            "h-full rounded-full transition-all duration-300",
-            pct === 100 ? "bg-[#12926f]" : "bg-[#e8952f]"
-          )}
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-      <span className="shrink-0 text-[11px] font-medium text-[#6b7183] tabular-nums dark:text-muted-foreground">
-        {done}/{total} Done
-      </span>
-    </div>
-  );
-}
-
 function StatusPill({ item }: { item: JobOrderItem }) {
   if (item.statusTone === "late") {
     return (
@@ -226,7 +210,6 @@ const FONT_SCALE: Record<FontSizeOption, number> = {
 
 type BoardPreferences = {
   showTags: boolean;
-  showTaskProgress: boolean;
   showCreatedFooter: boolean;
   compactCards: boolean;
   fontSize: FontSizeOption;
@@ -244,7 +227,6 @@ export default function KanbanBoard6() {
   // Preferences
   const [prefs, setPrefs] = useState<BoardPreferences>({
     showTags: true,
-    showTaskProgress: true,
     showCreatedFooter: true,
     compactCards: false,
     fontSize: "md",
@@ -828,15 +810,6 @@ export default function KanbanBoard6() {
                     />
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs">Show task progress</span>
-                    <Switch
-                      checked={prefs.showTaskProgress}
-                      onCheckedChange={(v) =>
-                        setPrefs((p) => ({ ...p, showTaskProgress: v }))
-                      }
-                    />
-                  </div>
-                  <div className="flex items-center justify-between">
                     <span className="text-xs">Show created footer</span>
                     <Switch
                       checked={prefs.showCreatedFooter}
@@ -964,11 +937,7 @@ export default function KanbanBoard6() {
                   id={stage.id}
                   className="gap-2 px-2.5 pb-3 pt-0.5"
                 >
-                  {(item) => {
-                    const doneCount = item.tasks.filter((t) => t.done).length;
-                    const totalTasks = item.tasks.length;
-
-                    return (
+                  {(item) => (
                       <KanbanCard
                         key={item.id}
                         id={item.id}
@@ -1344,34 +1313,24 @@ export default function KanbanBoard6() {
                             </div>
                           )}
 
-                          {/* Task Progress */}
-                          {prefs.showTaskProgress &&
-                            item.column === "wip" &&
-                            totalTasks > 0 && (
-                              <TaskProgressPill
-                                done={doneCount}
-                                total={totalTasks}
-                              />
-                            )}
-
                           {/* Assignees + Amount + Action */}
                           <div className="flex items-center justify-between gap-1.5 pt-0.5">
                             <div className="flex items-center gap-1.5">
                               {item.assignees.length > 0 ? (
                                 <AvatarGroup>
-                                  {item.assignees.map((techId) => {
+                                  {item.assignees.slice(0, 2).map((techId) => {
                                     const tech = TECHNICIANS[techId];
                                     if (!tech) return null;
                                     return (
                                       <Avatar
                                         key={tech.id}
                                         size="sm"
-                                        className="size-5"
+                                        className="size-6"
                                         title={tech.name}
                                       >
                                         <AvatarFallback
                                           className={cn(
-                                            "text-[9px] font-semibold",
+                                            "text-[11px] font-semibold",
                                             tech.colorClass
                                           )}
                                         >
@@ -1380,13 +1339,24 @@ export default function KanbanBoard6() {
                                       </Avatar>
                                     );
                                   })}
+                                  {item.assignees.length > 2 && (
+                                    <AvatarGroupCount
+                                      className="size-6 text-[11px] font-semibold"
+                                      title={item.assignees
+                                        .slice(2)
+                                        .map((id) => TECHNICIANS[id]?.name ?? id)
+                                        .join(", ")}
+                                    >
+                                      +{item.assignees.length - 2}
+                                    </AvatarGroupCount>
+                                  )}
                                 </AvatarGroup>
                               ) : (
                                 <span
-                                  className="inline-flex size-5 items-center justify-center rounded-full border border-dashed border-muted-foreground/35 text-muted-foreground/70"
+                                  className="inline-flex size-6 items-center justify-center rounded-full border border-dashed border-muted-foreground/35 text-muted-foreground/70"
                                   title="Unassigned"
                                 >
-                                  <UserPlusIcon className="size-2.5" />
+                                  <UserPlusIcon className="size-3" />
                                 </span>
                               )}
 
@@ -1436,8 +1406,7 @@ export default function KanbanBoard6() {
                           )}
                         </div>
                       </KanbanCard>
-                    );
-                  }}
+                  )}
                 </KanbanCards>
               </KanbanBoard>
             );

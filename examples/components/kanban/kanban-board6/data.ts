@@ -124,6 +124,12 @@ export const TECHNICIANS: Record<string, Technician> = {
     name: "Danilo Uy",
     colorClass: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
   },
+  ML: {
+    id: "ML",
+    initials: "ML",
+    name: "Marco Lim",
+    colorClass: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
+  },
 };
 
 export const STAGES: StageColumn[] = [
@@ -307,7 +313,7 @@ export const INITIAL_JOB_ORDERS: JobOrderItem[] = [
       { id: "t-2", title: "Spark plug replacement", done: false },
       { id: "t-3", title: "Fuel injector flush", done: false },
     ],
-    assignees: ["RS", "JC"],
+    assignees: ["RS", "JC", "AD", "DU", "ML"],
     amount: 5400,
     advancePaid: 2000,
     createdAgo: "3h 24m ago",
