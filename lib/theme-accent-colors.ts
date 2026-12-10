@@ -50,6 +50,18 @@ export const themeAccentColors: ThemeAccentColor[] = [
     },
   },
   {
+    id: "teal",
+    name: "Teal",
+    light: {
+      primary: "#2c9085",
+      "primary-foreground": "oklch(0.99 0 0)",
+    },
+    dark: {
+      primary: "oklch(0.72 0.1 182)",
+      "primary-foreground": "oklch(0.2 0.04 182)",
+    },
+  },
+  {
     id: "violet",
     name: "Violet",
     light: {

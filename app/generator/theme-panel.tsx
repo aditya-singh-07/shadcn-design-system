@@ -191,7 +191,7 @@ export function ThemePanel({
                     Pick an accent color or fine-tune brand tokens.
                   </PopoverDescription>
                 </PopoverHeader>
-                <div className="mt-2 grid grid-cols-6 gap-2">
+                <div className="mt-2 grid grid-cols-7 gap-2">
                   {themeAccentColors.map((accent) => (
                     <button
                       key={accent.id}
